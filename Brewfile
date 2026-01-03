@@ -2,7 +2,7 @@
 # Run: brew bundle --file=~/dotfiles/Brewfile
 
 # Taps
-tap "homebrew/bundle"
+# homebrew/bundle is now built into brew, no need to tap
 
 # ============================================================================
 # Essential CLI Tools
