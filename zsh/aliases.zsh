@@ -14,12 +14,25 @@
 
 # eza (better ls) - https://github.com/eza-community/eza
 if command -v eza &> /dev/null; then
-  alias ls='eza --icons --group-directories-first'
-  alias ll='eza -l --icons --group-directories-first --git'
-  alias la='eza -la --icons --group-directories-first --git'
-  alias lt='eza --tree --icons --group-directories-first --level=2'
-  alias lta='eza --tree --icons --group-directories-first --level=2 -a'
-  alias ltree='eza --tree --icons --group-directories-first'
+  # Check if Nerd Fonts are likely installed by testing for common font files
+  # This prevents question marks (�) when icons can't be displayed
+  if fc-list 2>/dev/null | grep -qi "nerd" || [[ -d "$HOME/Library/Fonts" ]] && ls "$HOME/Library/Fonts" 2>/dev/null | grep -qi "nerd"; then
+    # Nerd Fonts detected - use icons
+    alias ls='eza --icons --group-directories-first'
+    alias ll='eza -l --icons --group-directories-first --git'
+    alias la='eza -la --icons --group-directories-first --git'
+    alias lt='eza --tree --icons --group-directories-first --level=2'
+    alias lta='eza --tree --icons --group-directories-first --level=2 -a'
+    alias ltree='eza --tree --icons --group-directories-first'
+  else
+    # No Nerd Fonts - use eza without icons for clean output
+    alias ls='eza --group-directories-first'
+    alias ll='eza -l --group-directories-first --git'
+    alias la='eza -la --group-directories-first --git'
+    alias lt='eza --tree --group-directories-first --level=2'
+    alias lta='eza --tree --group-directories-first --level=2 -a'
+    alias ltree='eza --tree --group-directories-first'
+  fi
 else
   alias ll='ls -lh'
   alias la='ls -lah'

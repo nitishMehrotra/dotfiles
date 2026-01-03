@@ -211,6 +211,52 @@ install_fzf_keybindings() {
     print_success "fzf key bindings installed"
 }
 
+# Check and configure Nerd Fonts
+check_nerd_fonts() {
+    print_section "Checking Nerd Fonts Installation"
+
+    # Check if Nerd Fonts are installed
+    local fonts_installed=false
+
+    # Check using fc-list if available (Linux/some macOS)
+    if command -v fc-list &> /dev/null; then
+        if fc-list 2>/dev/null | grep -qi "nerd"; then
+            fonts_installed=true
+            print_success "Nerd Fonts detected via fc-list"
+        fi
+    fi
+
+    # Check macOS font directories
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+        if ls "$HOME/Library/Fonts" 2>/dev/null | grep -qi "nerd"; then
+            fonts_installed=true
+            print_success "Nerd Fonts detected in ~/Library/Fonts"
+        elif ls "/Library/Fonts" 2>/dev/null | grep -qi "nerd"; then
+            fonts_installed=true
+            print_success "Nerd Fonts detected in /Library/Fonts"
+        fi
+    fi
+
+    if [ "$fonts_installed" = false ]; then
+        print_warning "Nerd Fonts not detected"
+        print_info "Nerd Fonts are required for proper icon display in eza and powerlevel10k"
+        print_info "They will be installed via Homebrew (font-meslo-lg-nerd-font)"
+
+        # The Brewfile already includes the font, so it will be installed with brew bundle
+        echo ""
+        print_info "After installation, configure your terminal to use 'MesloLGS NF' font:"
+        print_info "  • iTerm2: Preferences → Profiles → Text → Font"
+        print_info "  • Terminal.app: Preferences → Profiles → Font"
+        print_info "  • VS Code terminal: 'terminal.integrated.fontFamily': 'MesloLGS NF'"
+    fi
+
+    echo ""
+    print_info "Font configuration tips:"
+    print_info "  • Run 'p10k configure' to set up powerlevel10k with proper font support"
+    print_info "  • Icons should display correctly in eza after font configuration"
+    print_info "  • If you see question marks (?), the terminal font needs to be changed"
+}
+
 # Print completion message
 print_completion() {
     print_section "Installation Complete!"
@@ -244,6 +290,7 @@ main() {
     check_macos
     install_homebrew
     run_brew_bundle
+    check_nerd_fonts
     install_zinit
     create_dotfile_symlinks
     install_fzf_keybindings

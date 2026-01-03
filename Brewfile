@@ -3,6 +3,14 @@
 
 # Taps
 # homebrew/bundle is now built into brew, no need to tap
+# Note: homebrew/cask-fonts tap is deprecated but font casks still work without explicit tap
+
+# ============================================================================
+# Fonts
+# ============================================================================
+# Nerd Fonts are required for proper icon display in eza, powerlevel10k, and other tools
+# These fonts include icon glyphs from popular icon sets (Font Awesome, Devicons, etc.)
+cask "font-meslo-lg-nerd-font"  # Recommended for powerlevel10k and terminal use
 
 # ============================================================================
 # Essential CLI Tools

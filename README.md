@@ -22,6 +22,7 @@ A comprehensive, well-organized dotfiles repository for macOS that provides a mo
 - macOS (tested on Apple Silicon and Intel)
 - Basic command-line knowledge
 - Internet connection
+- **Nerd Font** (automatically installed, but needs terminal configuration - see below)
 
 ### Installation
 
@@ -42,10 +43,53 @@ exec zsh
 
 The installation script will:
 1. Install Homebrew (if not already installed)
-2. Install all packages from the Brewfile
-3. Install Zinit plugin manager
-4. Create symlinks for configuration files (with automatic backup of existing files)
-5. Install fzf key bindings
+2. Install all packages from the Brewfile (including Nerd Fonts)
+3. Check for Nerd Font installation and provide configuration guidance
+4. Install Zinit plugin manager
+5. Create symlinks for configuration files (with automatic backup of existing files)
+6. Install fzf key bindings
+
+### Post-Installation: Configure Terminal Font
+
+**IMPORTANT**: After installation, you must configure your terminal to use a Nerd Font for icons to display correctly.
+
+#### Why Nerd Fonts?
+Nerd Fonts include icon glyphs from popular icon sets (Font Awesome, Devicons, etc.) that are used by:
+- **eza**: File type icons in directory listings
+- **powerlevel10k**: Beautiful prompt with git status icons
+- Other modern CLI tools
+
+#### How to Configure
+
+**iTerm2:**
+1. Open Preferences (Cmd + ,)
+2. Go to Profiles → Text
+3. Change Font to **MesloLGS NF** (all variants: Regular, Bold, Italic, Bold Italic)
+4. Restart iTerm2
+
+**Terminal.app:**
+1. Open Preferences (Cmd + ,)
+2. Go to Profiles → Font
+3. Click "Change" and select **MesloLGS NF**
+4. Restart Terminal
+
+**VS Code Integrated Terminal:**
+Add to your settings.json:
+```json
+{
+  "terminal.integrated.fontFamily": "MesloLGS NF"
+}
+```
+
+**Verify Installation:**
+After configuring, run:
+```bash
+# You should see icons instead of question marks
+ls
+ll
+```
+
+If you still see question marks (?), run `p10k configure` and follow the prompts.
 
 ## What's Included
 
@@ -252,6 +296,36 @@ brew bundle install
 Edit `~/dotfiles/zsh/functions.zsh` and add your own functions. They'll be automatically loaded on shell startup.
 
 ## Troubleshooting
+
+### Icons showing as question marks in eza/ls
+
+**Issue**: When running `ls` or `ll`, you see question marks (?) instead of file icons.
+
+**Root Cause**: Your terminal is not configured to use a Nerd Font.
+
+**Solutions**:
+1. Verify Nerd Font is installed:
+   ```bash
+   ls ~/Library/Fonts | grep -i nerd
+   # Should show: MesloLGS NF fonts
+   ```
+
+2. If not installed, install via Homebrew:
+   ```bash
+   brew install font-meslo-lg-nerd-font
+   ```
+
+3. Configure your terminal to use the font (see "Post-Installation: Configure Terminal Font" section above)
+
+4. Restart your terminal application completely
+
+5. Verify icons work:
+   ```bash
+   ls
+   # Should show icons for different file types
+   ```
+
+**Graceful Fallback**: The dotfiles are configured to automatically disable icons if Nerd Fonts aren't detected, so you'll get clean output either way.
 
 ### Shell is slow to start
 
