@@ -49,6 +49,9 @@ brew "duf"          # Better df (disk free)
 brew "ncdu"         # Interactive disk usage
 brew "tree"         # Directory tree visualization
 
+# Editor
+brew "neovim"       # Modern vim with LSP, Lua config, better defaults
+
 # Shell
 brew "zsh"
 brew "powerlevel10k"
@@ -60,6 +63,7 @@ brew "zsh-completions"
 # Optional but Recommended
 # ============================================================================
 
+# brew "helix"       # Modern Rust-based editor (alternative to neovim)
 # brew "direnv"      # Auto-load env vars per directory
 # brew "entr"        # Run commands when files change
 # brew "watchman"    # File watching service
