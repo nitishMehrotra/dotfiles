@@ -86,25 +86,13 @@ gac() {
   git add . && git commit -m "$1" && git push
 }
 
-# gcb - Git create and checkout new branch
-# Usage: gcb feature/new-feature
-gcb() {
-  if [ -z "$1" ]; then
-    echo "Usage: gcb <branch-name>"
-    return 1
-  fi
-  git checkout -b "$1"
-}
+# Note: gcb alias is defined in aliases.zsh (git checkout -b)
 
-# gundo - Undo last git commit (keep changes)
-# Usage: gundo
-gundo() {
-  git reset --soft HEAD~1
-}
+# Note: gundo is defined as an alias in aliases.zsh
 
-# gclean - Delete all local branches except main/master/dev
-# Usage: gclean
-gclean() {
+# gclean-branches - Delete all local branches except main/master/dev
+# Usage: gclean-branches
+gclean-branches() {
   git branch | grep -v "main\|master\|dev" | xargs git branch -D
 }
 
@@ -261,21 +249,21 @@ urldecode() {
 # Search & Find Functions
 # ------------------------------------------------------------------------------
 
-# ff - Find file by name (case-insensitive)
-# Usage: ff filename
-ff() {
+# ffile - Find file by name (case-insensitive)
+# Usage: ffile filename
+ffile() {
   if [ -z "$1" ]; then
-    echo "Usage: ff <filename>"
+    echo "Usage: ffile <filename>"
     return 1
   fi
   find . -iname "*$1*"
 }
 
-# fd - Find directory by name (case-insensitive)
-# Usage: fd dirname
-fd() {
+# fdir - Find directory by name (case-insensitive)
+# Usage: fdir dirname
+fdir() {
   if [ -z "$1" ]; then
-    echo "Usage: fd <dirname>"
+    echo "Usage: fdir <dirname>"
     return 1
   fi
   find . -type d -iname "*$1*"

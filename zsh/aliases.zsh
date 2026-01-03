@@ -155,7 +155,7 @@ alias gcount='git shortlog -sn'
 
 # Docker
 alias d='docker'
-alias dps='docker ps'
+# Note: dps is defined as a function in functions.zsh for better formatting
 alias dpsa='docker ps -a'
 alias dimg='docker images'
 alias di='docker images'
@@ -258,17 +258,15 @@ alias pt='pnpm test'
 alias pb='pnpm build'
 
 # Serve current directory
-alias serve='python3 -m http.server 8000'
+# Note: serve is defined as a function in functions.zsh with port parameter support
 alias serve-php='php -S localhost:8000'
 
 # Network & IP
-alias myip='curl -s https://api.ipify.org && echo'
-alias localip='ipconfig getifaddr en0'
+# Note: myip and localip are defined as functions in functions.zsh
 alias ips='ifconfig -a | grep -o "inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[0-9]\+\)\|[a-fA-F0-9:]\+\)" | awk "{ sub(/inet6? (addr:)? ?/, \"\"); print }"'
 
 # Port management
-alias ports='netstat -tulanp 2>/dev/null || lsof -i -P -n | grep LISTEN'
-alias killport='function _killport(){ lsof -ti:$1 | xargs kill -9 }; _killport'
+# Note: ports and killport are defined as functions in functions.zsh
 
 # Process management
 alias psg='ps aux | grep -v grep | grep -i -e VSZ -e'
@@ -293,7 +291,7 @@ alias code='code .'
 # Useful shortcuts for everyday tasks
 
 # System
-alias reload='source ~/.zshrc'
+# Note: reload is defined as a function in functions.zsh with feedback message
 alias zshrc='${EDITOR:-nvim} ~/.zshrc'
 alias aliases='${EDITOR:-nvim} ~/dotfiles/zsh/aliases.zsh'
 alias hosts='sudo ${EDITOR:-nvim} /etc/hosts'
@@ -302,7 +300,7 @@ alias hosts='sudo ${EDITOR:-nvim} /etc/hosts'
 alias c='clear'
 alias h='history'
 alias j='jobs'
-alias path='echo -e ${PATH//:/\\n}'
+# Note: path is defined as a function in functions.zsh
 alias now='date +"%T"'
 alias nowdate='date +"%d-%m-%Y"'
 alias week='date +%V'
@@ -336,8 +334,7 @@ alias folders='du -h --max-depth=1'
 alias folderssort='find . -maxdepth 1 -type d -print0 | xargs -0 du -sk | sort -rn'
 
 # Search & Find
-alias ff='find . -type f -name'
-alias fd='find . -type d -name'
+# Note: ffile and fdir functions in functions.zsh provide case-insensitive search
 
 # Chmod shortcuts
 alias mx='chmod +x'
@@ -352,7 +349,7 @@ alias tarunzip='tar -xzf'
 alias untar='tar -xvf'
 
 # Weather
-alias weather='curl wttr.in'
+# Note: weather is defined as a function in functions.zsh with location parameter support
 alias wttr='curl wttr.in'
 
 # Generate random password
@@ -393,8 +390,7 @@ alias weeknum='date +%V'
 alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date'
 
 # URL encode/decode
-alias urlencode='python3 -c "import sys, urllib.parse as ul; print(ul.quote_plus(sys.argv[1]))"'
-alias urldecode='python3 -c "import sys, urllib.parse as ul; print(ul.unquote_plus(sys.argv[1]))"'
+# Note: urlencode and urldecode are defined as functions in functions.zsh with validation
 
 # JSON formatting
 alias json='python3 -m json.tool'
