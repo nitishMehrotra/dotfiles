@@ -105,7 +105,7 @@ Located in `zsh/functions.zsh`, includes 40+ functions:
 - `gac "message"` - Git add, commit, and push
 - `gcb <branch>` - Create and checkout new branch
 - `gundo` - Undo last commit (keep changes)
-- `gclean` - Delete all local branches except main/master/dev
+- `gclean-branches` - Delete all local branches except main/master/dev
 
 **Process Management:**
 - `killport <port>` - Kill process on specific port
@@ -118,6 +118,8 @@ Located in `zsh/functions.zsh`, includes 40+ functions:
 - `mktouch <path>` - Create file with parent directories
 - `cleanup` - Remove temp files and caches
 - `dirsize [dir]` - Show directory sizes sorted
+- `ffile <filename>` - Find files by name (case-insensitive)
+- `fdir <dirname>` - Find directories by name (case-insensitive)
 
 **Network & Web:**
 - `weather [location]` - Get weather forecast
@@ -377,6 +379,18 @@ Edit `~/dotfiles/zsh/functions.zsh` and add your own functions. They'll be autom
 ```bash
 chmod +x ~/dotfiles/install.sh
 ```
+
+### Renamed functions not found
+
+**Issue**: Command not found for ff, fd, or gclean.
+
+**Solution**:
+These functions have been renamed for clarity and to avoid conflicts:
+- `ff` is now `ffile` - Find files by name (case-insensitive)
+- `fd` is now `fdir` - Find directories by name (case-insensitive)
+- `gclean` is now `gclean-branches` - Delete local branches except main/master/dev
+
+Note: The standalone `fd` command still refers to the fd-find tool (modern find replacement).
 
 ## Tools Overview
 
