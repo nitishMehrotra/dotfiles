@@ -1,0 +1,199 @@
+[user]
+  name = Nitish Mehrotra
+  email = nitishmehrotra@gmail.com
+
+[core]
+  editor = vim
+  autocrlf = input
+  whitespace = trailing-space,space-before-tab
+  pager = delta
+
+[init]
+  defaultBranch = main
+
+[pull]
+  rebase = false
+
+[push]
+  autoSetupRemote = true
+  default = current
+  followTags = true
+
+[commit]
+  template = ~/.gitmessage
+  verbose = true
+
+[fetch]
+  prune = true
+  pruneTags = true
+
+[rebase]
+  autoStash = true
+  autoSquash = true
+
+[merge]
+  tool = vimdiff
+  conflictstyle = zdiff3
+  ff = false
+
+[diff]
+  algorithm = histogram
+  colorMoved = default
+  colorMovedWS = allow-indentation-change
+  mnemonicPrefix = true
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  light = false
+  side-by-side = true
+  line-numbers = true
+  syntax-theme = Monokai Extended
+  features = decorations
+
+[delta "decorations"]
+  commit-decoration-style = bold yellow box ul
+  file-style = bold yellow ul
+  file-decoration-style = none
+  hunk-header-decoration-style = cyan box ul
+
+[delta "line-numbers"]
+  line-numbers-left-style = cyan
+  line-numbers-right-style = cyan
+  line-numbers-minus-style = 124
+  line-numbers-plus-style = 28
+
+[alias]
+  # Basic shortcuts
+  st = status -sb
+  co = checkout
+  br = branch
+  ci = commit
+  cl = clone
+
+  # Branch management
+  branches = branch -a
+  tags = tag -l
+  remotes = remote -v
+
+  # Commit shortcuts
+  amend = commit --amend --no-edit
+  amendm = commit --amend
+  undo = reset HEAD~1 --soft
+  unstage = reset HEAD --
+
+  # Push shortcuts
+  pushf = push --force-with-lease
+  pushu = push -u origin HEAD
+
+  # Log aliases
+  lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+  tree = log --graph --decorate --pretty=oneline --abbrev-commit --all
+  hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+  last = log -1 HEAD --stat
+
+  # Show information
+  aliases = config --get-regexp alias
+  contributors = shortlog --summary --numbered --email
+  who = shortlog -s --
+
+  # Diff shortcuts
+  df = diff
+  dfc = diff --cached
+  dfw = diff --word-diff
+
+  # Stash shortcuts
+  stash-all = stash save --include-untracked
+  stash-unapply = !git stash show -p | git apply -R
+
+  # Find shortcuts
+  find-merge = "!sh -c 'commit=$0 && branch=${1:-HEAD} && (git rev-list $commit..$branch --ancestry-path | cat -n; git rev-list $commit..$branch --first-parent | cat -n) | sort -k2 -s | uniq -f1 -d | sort -n | tail -1 | cut -f2'"
+  find-file = "!git ls-files | grep -i"
+  grep-all = "!git rev-list --all | xargs git grep"
+
+  # Cleanup
+  cleanup = "!git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d"
+  prune-all = !git remote | xargs -n 1 git remote prune
+
+  # Working with commits
+  fixup = !sh -c 'git commit --fixup=$1' -
+  squash = !sh -c 'git commit --squash=$1' -
+  ri = rebase --interactive
+
+  # Quick stats
+  stats = shortlog -sn
+  today = log --since=midnight --author='Nitish Mehrotra' --oneline
+  week = log --since='1 week ago' --author='Nitish Mehrotra' --oneline
+
+  # Useful commands
+  assume = update-index --assume-unchanged
+  unassume = update-index --no-assume-unchanged
+  assumed = "!git ls-files -v | grep ^h | cut -c 3-"
+  snapshot = !git stash save "snapshot: $(date)" && git stash apply "stash@{0}"
+
+  # Show current branch
+  current = rev-parse --abbrev-ref HEAD
+
+  # Quick commit all
+  ca = commit -a
+  cam = commit -am
+
+  # Checkout and create branch
+  cob = checkout -b
+
+  # Pull with rebase
+  pullr = pull --rebase
+
+  # Show file history
+  filelog = log -u
+  fl = log -u
+
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+
+[color]
+  ui = auto
+  branch = auto
+  diff = auto
+  status = auto
+
+[color "branch"]
+  current = yellow reverse
+  local = yellow
+  remote = green
+
+[color "diff"]
+  meta = yellow bold
+  frag = magenta bold
+  old = red bold
+  new = green bold
+  whitespace = red reverse
+
+[color "status"]
+  added = yellow
+  changed = green
+  untracked = cyan
+
+[help]
+  autocorrect = 1
+
+[log]
+  date = relative
+
+[status]
+  showUntrackedFiles = all
+  submoduleSummary = true
+
+[transfer]
+  fsckobjects = true
+
+[fetch]
+  fsckobjects = true
+
+[receive]
+  fsckObjects = true

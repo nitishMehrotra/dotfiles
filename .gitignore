@@ -1,0 +1,54 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Personal/sensitive data (customize as needed)
+# zsh/.zshrc.local
+# git/.gitconfig.local
+
+# Cache directories
+cache/
+*.cache
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Secrets (be careful not to commit these)
+.env
+.env.local
+secrets/
