@@ -7,6 +7,7 @@ A comprehensive, well-organized dotfiles repository for macOS that provides a mo
 - **Modern Shell Experience**: Zsh with Powerlevel10k theme and intelligent plugin management via Zinit
 - **Blazing Fast Tools**: Modern CLI replacements (eza, bat, ripgrep, fd, zoxide) that are faster and more user-friendly
 - **Git Powerhouse**: Enhanced git configuration with delta for beautiful diffs, comprehensive aliases, and semantic commit templates
+- **Neovim IDE**: LazyVim configuration with LSP, fuzzy finder, git integration, and auto-completion
 - **Smart Completions**: Advanced zsh completions with case-insensitive matching and menu-driven selection
 - **FZF Integration**: Fuzzy finding for files, commands, and history with custom theming
 - **Version Managers**: Fast Node Manager (fnm) and pyenv for managing Node.js and Python versions
@@ -43,11 +44,12 @@ exec zsh
 
 The installation script will:
 1. Install Homebrew (if not already installed)
-2. Install all packages from the Brewfile (including Nerd Fonts)
+2. Install all packages from the Brewfile (including Nerd Fonts and Neovim)
 3. Check for Nerd Font installation and provide configuration guidance
 4. Install Zinit plugin manager
 5. Create symlinks for configuration files (with automatic backup of existing files)
-6. Install fzf key bindings
+6. Copy LazyVim configuration to `~/.config/nvim` (with backup support)
+7. Install fzf key bindings
 
 ### Post-Installation: Configure Terminal Font
 
@@ -211,8 +213,10 @@ dotfiles/
 ├── zsh/
 │   ├── .zshrc         # Main zsh configuration
 │   └── functions.zsh  # Custom shell functions
-└── git/
-    └── .gitconfig     # Git configuration
+├── git/
+│   └── .gitconfig     # Git configuration
+└── config/
+    └── nvim/          # LazyVim Neovim configuration
 ```
 
 ## Updating
@@ -294,6 +298,51 @@ brew bundle install
 ### Adding Custom Functions
 
 Edit `~/dotfiles/zsh/functions.zsh` and add your own functions. They'll be automatically loaded on shell startup.
+
+### Neovim Configuration
+
+The dotfiles include LazyVim - a feature-rich Neovim configuration that provides an IDE-like experience:
+
+**Key Features:**
+- 🔌 LSP support for code completion, go-to-definition, diagnostics
+- 🎨 Syntax highlighting with Treesitter
+- 🔍 Fuzzy finder (Telescope) 
+- 📁 File explorer (Neo-tree)
+- 🎯 Git integration
+- 📝 Auto-completion
+- ⚡ Fast startup with lazy loading
+
+**Essential Keybindings:**
+- `<leader>` = Space key
+- `<leader>ff` - Find files
+- `<leader>fg` - Find text (grep)
+- `<leader>e` - Toggle file explorer
+- `<leader>gg` - Open lazygit
+- `gd` - Go to definition
+- `gr` - Find references
+- `K` - Show hover documentation
+
+**Customization:**
+Edit files in `~/dotfiles/config/nvim/lua/plugins/` to add custom plugins or configurations.
+
+**Language Servers:**
+Install LSP for your languages:
+```bash
+# JavaScript/TypeScript
+npm install -g typescript typescript-language-server
+
+# Python
+pip install python-lsp-server
+
+# Go
+go install golang.org/x/tools/gopls@latest
+
+# Rust
+rustup component add rust-analyzer
+
+# Lua
+brew install lua-language-server
+```
 
 ## Troubleshooting
 
@@ -477,11 +526,20 @@ Note: The standalone `fd` command still refers to the fd-find tool (modern find 
 
 ### Development
 
+- **Neovim + LazyVim**: IDE-like editor with LSP, Telescope, auto-completion, and git integration
 - **Git**: Version control with enhanced configuration
 - **GitHub CLI (gh)**: Manage GitHub from terminal
 - **Lazygit**: Terminal UI for git operations
 - **fnm**: Fast Node.js version manager
 - **pyenv**: Python version manager
+
+**Neovim Aliases:**
+The dotfiles include these aliases for convenience:
+- `vim` → `nvim`
+- `vi` → `nvim`
+- `v` → `nvim`
+
+Just type `v filename` to edit with Neovim!
 
 ### File & Text Processing
 

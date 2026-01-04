@@ -171,6 +171,25 @@ create_dotfile_symlinks() {
         ((symlinks_created++))
     fi
 
+    # Neovim configuration
+    if [ -d "$DOTFILES_DIR/config/nvim" ]; then
+        if backup_if_exists "$HOME/.config/nvim"; then
+            # Copy the entire nvim directory
+            cp -r "$DOTFILES_DIR/config/nvim" "$HOME/.config/"
+            print_success "Copied nvim config to ~/.config/nvim"
+            ((symlinks_created++))
+        elif [ ! -d "$HOME/.config/nvim" ]; then
+            # If no existing config, just copy
+            cp -r "$DOTFILES_DIR/config/nvim" "$HOME/.config/"
+            print_success "Copied nvim config to ~/.config/nvim"
+            ((symlinks_created++))
+        else
+            print_info "nvim config already exists (skipping)"
+        fi
+    else
+        print_warning "nvim config not found in $DOTFILES_DIR/config/nvim (skipping)"
+    fi
+
     if [ $symlinks_created -eq 0 ]; then
         print_warning "No symlinks were created"
     else
